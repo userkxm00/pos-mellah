@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   MELLAH POS — Global Styles (Desktop App Facelift)
+   ============================================ */
+
+:root, .light-theme {
+  --bg-color: 242, 242, 247;
+  --card-color: 255, 255, 255;
+  --hover-color: 242, 242, 247;
+  --border-color: 0, 0, 0; /* will use rgba(0,0,0,0.08) in tailwind config, but set to light gray here */
+  --surface-color: 242, 242, 247;
+  --text-color: 28, 28, 30;
+  --text-muted: 142, 142, 147;
+  
+  --accent-color: 10, 132, 255;
+  --accent-light: 90, 200, 250;
+  --accent-dark: 0, 112, 245;
+  --accent-muted: rgba(10, 132, 255, 0.08);
+}
+
+html, body, #root {
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(var(--bg-color));
+  color: rgb(var(--text-color));
+  user-select: none; /* Native desktop app feeling */
+}
+
+/* Enable selection only for inputs/editable text */
+input, textarea, [contenteditable="true"] {
+  user-select: text !important;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Selection highlight color */
+::selection {
+  background: rgba(var(--accent-color), 0.2);
+  color: rgb(var(--text-color));
+}
+
+/* Window drag area for frameless window */
+.window-drag {
+  -webkit-app-region: drag;
+}
+.window-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* RTL support typography */
+[dir="rtl"] {
+  font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+}
+
+/* Number input without spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Glassmorphism card effect */
+@layer components {
+  .glass-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.05);
+    border: 0.5px solid rgba(0,0,0,0.08);
+  }
+  
+  .gold-gradient {
+    background: linear-gradient(135deg, #0A84FF 0%, #BF5AF2 100%);
+  }
+  
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #0A84FF, #5AC8FA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.05);
+    border: 0.5px solid rgba(0,0,0,0.08);
+    padding: 16px;
+    transition: all 0.2s ease;
+  }
+  
+  .stat-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 0 0 0.5px rgba(0,0,0,0.05);
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-gray-500 
+           hover:text-[#1C1C1E] hover:bg-[#F2F2F7] transition-all duration-200;
+  }
+  
+  .sidebar-link.active {
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.06);
+    border-radius: 10px;
+    color: #0A84FF;
+  }
+
+  .btn-gold {
+    @apply px-4 py-2.5 bg-[#0A84FF] text-white font-semibold rounded-lg 
+           hover:opacity-90 active:opacity-95 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-[#0A84FF]/30 shadow-sm text-xs;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2.5 bg-white text-[#1C1C1E] font-medium rounded-lg 
+           border border-black/10 hover:bg-[#F2F2F7] 
+           transition-all duration-200 text-xs;
+  }
+
+  .input-dark {
+    @apply w-full bg-white border border-black/10 rounded-lg px-4 py-2.5 
+           text-[#1C1C1E] placeholder-gray-400 focus:outline-none focus:ring-2 
+           focus:ring-[#0A84FF]/20 focus:border-[#0A84FF] transition-all duration-200 text-xs;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase;
+  }
+
+  .badge-gold {
+    @apply badge bg-[#0A84FF]/10 text-[#0A84FF];
+  }
+
+  .badge-success {
+    @apply badge bg-[#30D158]/10 text-[#30D158];
+  }
+
+  .badge-warning {
+    @apply badge bg-[#FF9F0A]/10 text-[#FF9F0A];
+  }
+
+  .badge-danger {
+    @apply badge bg-[#FF453A]/10 text-[#FF453A];
+  }
+}

@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Diagnostic reports (https://nodejs.org/api/report.html)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# TypeScript v1.x command line compiler temporary targets
+tests/**/*.js
+tests/**/*.d.ts
+
+# Production builds
+dist/
+dist-electron/
+out/
+build/
+
+# Local SQLite databases & Electron app data
+.data/
+*.db
+*.db-shm
+*.db-wal
+
+# Editor / System files
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+desktop.ini
+
+# App screenshots / Temp files in root
+photo_*.jpg
+photo_*.png
+*.lnk
+*.zip
+*.rar
+*.bat
